@@ -31,7 +31,7 @@ Every program in this repository is cataloged below with its key technical conce
 
 ---
 
-### 1. 🧱 Core Fundamentals & String Manipulation
+### 1. 🧱 Core Fundamentals, String Manipulation & File I/O
 
 | File / Program | Core Concepts | Functionality & Key Mechanics | Interview Relevance |
 | :--- | :--- | :--- | :--- |
@@ -41,6 +41,7 @@ Every program in this repository is cataloged below with its key technical conce
 | [`stringoperations.py`](stringoperations.py) | Negative Indexing, Slicing, Step Slicing | Explores string slicing `[start:stop:step]`, negative indexes, string concatenation, and case conversions. | Slicing internals, immutability of Python strings, memory allocation. |
 | [`stringmethod.py`](stringmethod.py) | Built-in String Validation & Transformation | Tests identifier validity (`isidentifier()`), title casing (`title()`), capitalization, whitespace splitting, and word replacement. | String validation algorithms, parsing techniques, string methods efficiency. |
 | [`finder.py`](finder.py) | Character Iteration, Membership Testing, String Filtering | Traverses user input string to count vowels (`in "aeiou"`) and consonants using `.isalpha()`. | Character-by-character parsing, membership lookup efficiency, separating alphanumeric data. |
+| [`sorting/countfile.py`](sorting/countfile.py) | File I/O & Stream Processing | Reads text streams using `open()`, consumes lines via `readlines()`, computes line counts, and releases file handles with `close()`. | File descriptors, resource management, memory footprint of `readlines()` vs iterative line streaming. |
 
 ---
 
@@ -55,6 +56,7 @@ Every program in this repository is cataloged below with its key technical conce
 | [`listcomp.py`](listcomp.py) | List Comprehensions, Conditional Filtering | Generates squares up to 20 and filters even numbers using concise syntax `[x for x in list if condition]`. | Pythonic idioms, bytecode performance compared to standard `for` loops. |
 | [`recursion.py`](recursion.py) | Recursion, Call Stack, Base Case | Calculates mathematical factorial $n!$ via recursive breakdown with an explicit termination base case (`n == 0`). | Call stack limits, `RecursionError`, recursion vs iterative performance. |
 | [`exception.py`](exception.py) | Robust Error Handling, Exception Hierarchy | Handles `ZeroDivisionError`, `TypeError`, `ValueError`, and generic `Exception` across 5 test suites. | Fault-tolerant programming, exception propagation, enterprise error handling. |
+| [`sorting/exceptionhandling.py`](sorting/exceptionhandling.py) | Interactive Exception Handling & Guaranteed Cleanup | Interactively computes division with defensive handling for `ZeroDivisionError` and `ValueError`, with guaranteed termination via `finally`. | Input validation, handling non-numeric data, role of `finally` in cleanup. |
 
 ---
 
@@ -101,6 +103,7 @@ Every program in this repository is cataloged below with its key technical conce
 | [`sorting/missingvalues_pandas.py`](sorting/missingvalues_pandas.py) | Missing Value Handling (`isnull`, `fillna`, `dropna`) | Detects missing values with `isnull()` / `isna()`, tallies null occurrences (`sum().sum()`), imputes default constants (`fillna(0)`), and prunes incomplete rows via `dropna()`. | Detection & Counting: $O(N \times M)$<br>Fill/Drop: $O(N \times M)$ |
 | [`sorting/Day4_pandas.py`](sorting/Day4_pandas.py) | GroupBy Aggregations & Split-Apply-Combine Pattern | Groups datasets by single (`Department`) and composite keys (`["City", "Department"]`), calculating group metrics (`sum`, `mean`, `max`, `min`, `count`, `nunique`). | Grouping & Reduction: $O(N)$ hash-based aggregation<br>Space: $O(K)$ unique groups |
 | [`sorting/merge_pandas.py`](sorting/merge_pandas.py) | Relational DataFrame Merging (`pd.merge`) | Combines separate DataFrames on shared identifier keys (`on="employee_id"`) using relational database join semantics. | Merge: $O(N + M)$ average hash join<br>Space: $O(N \times M)$ worst case |
+| [`sorting/exercideD4_pandas.py`](sorting/exercideD4_pandas.py) | Relational Merge & Multi-Level GroupBy Aggregation | Merges customer orders with demographic data (`on="Customer"`), followed by city-level revenue aggregation and customer-level average spend evaluation. | Hash Merge: $O(N + M)$<br>Multi-level GroupBy: $O(N)$ |
 
 ---
 
@@ -356,6 +359,13 @@ The <code>groupby()</code> operation executes in three distinct computational st
 <b>Difference between <code>count()</code> and <code>nunique()</code></b>:
 - <code>count()</code> tallies the total number of non-null occurrences in each partition.
 - <code>nunique()</code> computes the cardinality (count of distinct, unique elements) within each partition.
+</details>
+
+<details>
+<summary><b>25. How do you combine relational tables in Pandas, and how does <code>merge()</code> differ from <code>concat()</code>?</b></summary>
+Pandas provides two primary combination paradigms:
+1. <b><code>pd.merge()</code> (Database Join)</b>: Aligns rows horizontally based on shared key columns (e.g., <code>pd.merge(orders, customers, on="Customer", how="inner"|"outer"|"left"|"right")</code>), mimicking SQL relational <code>JOIN</code> operations.
+2. <b><code>pd.concat()</code> (Axis Stacking)</b>: Concatenates DataFrames along a geometric axis (<code>axis=0</code> for vertical row stacking, <code>axis=1</code> for horizontal column stacking) based on index alignment rather than relational foreign keys.
 </details>
 
 ---
