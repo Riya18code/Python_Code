@@ -45,6 +45,7 @@ Every program in this repository is cataloged below with its key technical conce
 | [`finder.py`](finder.py) | Character Iteration, Membership Testing, String Filtering | Traverses user input string to count vowels (`in "aeiou"`) and consonants using `.isalpha()`. | Character-by-character parsing, membership lookup efficiency, separating alphanumeric data. |
 | [`forloop.py`](forloop.py) | Definite Iteration (`range`) | Executes a bounded `for` loop over numerical sequence intervals (`range(1, 11)`). | Generator mechanics of `range()`, memory efficiency vs instantiated lists. |
 | [`whileloop.py`](whileloop.py) | Condition-Controlled Iteration | Executes an indefinite/condition-controlled `while` loop until boundary termination (`i <= 10`). | Loop invariant maintenance, guard against infinite loops, off-by-one errors. |
+| [`breakcontinuepass.py`](breakcontinuepass.py) | Loop Control Statements (`break`, `continue`, `pass`) | Demonstrates loop control mechanics: early loop breakout (`break`), skipping iterations (`continue`), and placeholder no-op (`pass`). | Loop optimization, difference between `continue` vs `pass`, control flow disruption. |
 | [`sorting/countfile.py`](sorting/countfile.py) | File I/O & Stream Processing | Reads text streams using `open()`, consumes lines via `readlines()`, computes line counts, and releases file handles with `close()`. | File descriptors, resource management, memory footprint of `readlines()` vs iterative line streaming. |
 
 ---
@@ -119,6 +120,7 @@ Every program in this repository is cataloged below with its key technical conce
 
 | File / Program | OOP Pillar / Concept | Implementation & Design Details | Placement & Interview Insights |
 | :--- | :--- | :--- | :--- |
+| [`classesandobjects.py`](classesandobjects.py) | Classes, Object Instantiation & State Binding | Declares a `student` blueprint, instantiates class objects, dynamically attaches instance attributes via method calls (`input()`), and displays state (`show()`). | Mechanics of `self`, instance vs class namespaces, dynamic attribute assignment. |
 | [`constructor.py`](constructor.py) | Class Instantiation & `self` | Demonstrates the `__init__` constructor and instance attribute binding. | Role of `self`, instance vs class variables, object lifecycle. |
 | [`class with using function.py`](class with using function.py) | Instance Methods & State Encapsulation | Defines a `student` entity with state (`name`, `age`, `marks`) and display behaviors. | Designing domain entities and behavioral methods. |
 | [`classemployee.py`](classemployee.py) | Class-Level Attributes vs Instance Attributes | Demonstrates shared class variables and overriding attribute values per instance. | Memory allocation of class vs instance namespaces (`__dict__`). |
@@ -384,6 +386,20 @@ Lists are <b>mutable</b> (can be modified in place with <code>append()</code>, <
 <details>
 <summary><b>27. How do Set operations work in Python, and why is set membership testing $O(1)$?</b></summary>
 Sets in Python are implemented under the hood as hash tables that store unique keys with dummy values. Operations like union (<code>A | B</code>) and intersection (<code>A & B</code> or <code>A.intersection(B)</code>) compute set algebra in linear time relative to size. Because elements are hashed to table buckets, membership testing (<code>x in set</code>) averages <b>$O(1)$ constant time</b> compared to $O(n)$ linear scans across standard lists.
+</details>
+
+<details>
+<summary><b>28. What is the difference between <code>break</code>, <code>continue</code>, and <code>pass</code> in Python?</b></summary>
+<ul>
+  <li><b><code>break</code></b>: Immediately exits the enclosing loop entirely, continuing execution at the statement following the loop.</li>
+  <li><b><code>continue</code></b>: Aborts the remaining statements in the current iteration and immediately begins the next loop cycle.</li>
+  <li><b><code>pass</code></b>: A null operation (no-op) that does nothing; it serves as a syntactically required placeholder where code will eventually be written.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>29. What is the role of <code>self</code> in Python class methods, and how are instance attributes dynamically bound?</b></summary>
+<code>self</code> represents the explicit reference to the specific instance of the class upon which a method is invoked. When calling <code>object.method(arg)</code>, Python automatically passes the instance as the first argument (<code>Class.method(object, arg)</code>). Instance attributes assigned to <code>self.attribute = value</code> are stored in that specific object's internal dictionary (<code>__dict__</code>), isolating its state from other instances of the same class.
 </details>
 
 ---
