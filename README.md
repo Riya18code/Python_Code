@@ -31,15 +31,17 @@ Every program in this repository is cataloged below with its key technical conce
 
 ---
 
-### 1. 🧱 Core Fundamentals, String Manipulation & File I/O
+### 1. 🧱 Core Fundamentals, String Manipulation, CLI & File I/O
 
 | File / Program | Core Concepts | Functionality & Key Mechanics | Interview Relevance |
 | :--- | :--- | :--- | :--- |
 | [`hello.py`](hello.py) | Console I/O, Basic Syntax | Prints greetings; demonstrates initial Python runtime execution. | Python interpreter basics, script execution flow. |
 | [`userinput.py`](userinput.py) | Type Casting, Arithmetic Operations | Accepts interactive numbers, performs type casting (`int()`), computes sum, difference, and average. | Type safety, `input()` returning `str`, arithmetic operator precedence. |
+| [`commandline.py`](commandline.py) | Command-Line Arguments (`sys.argv`) | Ingests CLI argument parameters via `sys.argv`, converts them into integers, and calculates geometric rectangle area. | Parsing command-line parameters, handling runtime execution inputs, `sys.argv[0]` script identifier. |
 | [`fstring.py`](fstring.py) | String Formatting, Float Precision | Formats numeric values into strings with custom decimal precision (`{price :2f}`). | PEP 498 formatted string literals vs `.format()` and `%`. |
 | [`stringoperations.py`](stringoperations.py) | Negative Indexing, Slicing, Step Slicing | Explores string slicing `[start:stop:step]`, negative indexes, string concatenation, and case conversions. | Slicing internals, immutability of Python strings, memory allocation. |
 | [`stringmethod.py`](stringmethod.py) | Built-in String Validation & Transformation | Tests identifier validity (`isidentifier()`), title casing (`title()`), capitalization, whitespace splitting, and word replacement. | String validation algorithms, parsing techniques, string methods efficiency. |
+| [`fivestringmethod.py`](fivestringmethod.py) | String Indexing & Common Transformations | Demonstrates range slicing (`[0:5]`, `[6:12]`), `.capitalize()`, `len()`, `.title()`, `.lower()`, `.upper()`, and string replacement (`.replace()`). | Common string manipulation routines, memory efficiency of string return values. |
 | [`finder.py`](finder.py) | Character Iteration, Membership Testing, String Filtering | Traverses user input string to count vowels (`in "aeiou"`) and consonants using `.isalpha()`. | Character-by-character parsing, membership lookup efficiency, separating alphanumeric data. |
 | [`sorting/countfile.py`](sorting/countfile.py) | File I/O & Stream Processing | Reads text streams using `open()`, consumes lines via `readlines()`, computes line counts, and releases file handles with `close()`. | File descriptors, resource management, memory footprint of `readlines()` vs iterative line streaming. |
 
@@ -52,6 +54,7 @@ Every program in this repository is cataloged below with its key technical conce
 | [`calculator.py`](calculator.py) | Modular Functions, Return Values | Implements multiplication logic designed for import across other modules. | DRY principle, module exports, clean function contracts. |
 | [`positionalargv.py`](positionalargv.py) | Positional Arguments | Demonstrates positional argument mapping and how order impacts parameter values. | Function signatures, parameter binding order, argument errors. |
 | [`keywordargument.py`](keywordargument.py) | Keyword (Named) Arguments | Illustrates named argument binding regardless of parameter order (`name=...`, `roll=...`). | Default values, `*args`, `**kwargs`, flexible API design. |
+| [`default.py`](default.py) | Default Arguments & Parameter Fallbacks | Defines functions with pre-configured default values (`age=20`, `course="B.Tech"`), demonstrating parameter substitution. | Default parameter positioning, mutable vs immutable defaults trap. |
 | [`lambda.py`](lambda.py) | Anonymous Functions, First-Class Functions | Compact single-expression inline function `lambda a, b: a + b`. | Functional programming in Python, higher-order functions (`map`, `filter`, `sorted`). |
 | [`listcomp.py`](listcomp.py) | List Comprehensions, Conditional Filtering | Generates squares up to 20 and filters even numbers using concise syntax `[x for x in list if condition]`. | Pythonic idioms, bytecode performance compared to standard `for` loops. |
 | [`recursion.py`](recursion.py) | Recursion, Call Stack, Base Case | Calculates mathematical factorial $n!$ via recursive breakdown with an explicit termination base case (`n == 0`). | Call stack limits, `RecursionError`, recursion vs iterative performance. |
@@ -68,6 +71,9 @@ Every program in this repository is cataloged below with its key technical conce
 | [`importarray.py`](importarray.py) | Memory-Efficient Homogeneous Arrays | Uses Python's native `array` module with type code `'i'` (signed integers) for dense memory allocation. | Memory efficiency vs heterogeneous Python lists; C-style memory buffers. |
 | [`traversalARRAY.py`](traversalARRAY.py) | Iteration & Traversal | Iterates over arrays using indexed `range(len(arr))` loops. | Traversal: $O(n)$ time, $O(1)$ auxiliary space. |
 | [`searching.py`](searching.py) | Linear Search Algorithm | Scans an array sequentially for a target key with an early `break` and Python's unique `for-else` block. | Worst: $O(n)$<br>Best: $O(1)$<br>Demonstrates clean loop termination. |
+| [`listtuplle.py`](listtuplle.py) | Mutable Lists vs Immutable Tuples | Demonstrates dynamic list mutations (`append`, `insert`, `reverse`) and fixed-sequence tuple indexing, slicing, and extrema (`min`, `max`, `len`). | List: mutable $O(1)$ amortized append<br>Tuple: immutable, lower memory overhead |
+| [`setoperation.py`](setoperation.py) | Set Theory & Hash-Based Operations | Evaluates mathematical set union (`|`) and intersection (`.intersection()`) on unique element collections. | Union/Intersection: $O(\min(len(A), len(B)))$<br>Membership check: $O(1)$ |
+| [`dictionary.py`](dictionary.py) | Key-Value Mapping & Hash Map Operations | Instantiates dictionary mappings, accesses records via key indexing (`student["name"]`), and handles associative collections. | Key Lookup: $O(1)$ average<br>Hash collision handling |
 | [`numpyarraycreation.py`](numpyarraycreation.py) | NumPy Multi-Dimensional Arrays (`ndarray`), Matrix Generation, Array Metadata | Generates 1D/2D arrays, pre-filled matrices (`zeros`, `ones`, `full`, `identity/eye`), numerical ranges (`arange`, `linspace`), and introspects core attributes (`ndim`, `shape`, `size`, `dtype`). | Contiguous C-memory block<br>Shape/Strides: $O(1)$<br>Vectorized SIMD readiness |
 | [`numpyrupee.py`](numpyrupee.py) | 1D & 2D Indexing, Positive/Negative Offsets, Range Slicing & Strided Reversals | Demonstrates 1D element access, negative indexing (`arr[-1]`), step slicing (`arr[::-1]`), and 2D coordinate indexing `[row, col]` on currency and score matrices. | Direct Offset: $O(1)$<br>Slicing/Reversal: $O(1)$ memory view |
 | [`housenumpy.py`](housenumpy.py) | 2D Column Slicing, Boolean Masking & Conditional Row Filtering | Analyzes multi-feature tabular housing data (Area, Bedrooms, Age), extracts column slices (`[:, 0]`, `[:, 1]`), and performs vectorized conditional filtering (`houses[houses[:, 0] > 1000]`). | Column Slice: $O(1)$ view<br>Mask Evaluation: $O(N)$ vectorized SIMD filter |
@@ -366,6 +372,16 @@ The <code>groupby()</code> operation executes in three distinct computational st
 Pandas provides two primary combination paradigms:
 1. <b><code>pd.merge()</code> (Database Join)</b>: Aligns rows horizontally based on shared key columns (e.g., <code>pd.merge(orders, customers, on="Customer", how="inner"|"outer"|"left"|"right")</code>), mimicking SQL relational <code>JOIN</code> operations.
 2. <b><code>pd.concat()</code> (Axis Stacking)</b>: Concatenates DataFrames along a geometric axis (<code>axis=0</code> for vertical row stacking, <code>axis=1</code> for horizontal column stacking) based on index alignment rather than relational foreign keys.
+</details>
+
+<details>
+<summary><b>26. What is the fundamental difference between a List and a Tuple in Python?</b></summary>
+Lists are <b>mutable</b> (can be modified in place with <code>append()</code>, <code>insert()</code>, <code>pop()</code>), dynamically sized with extra over-allocation memory buffers. Tuples are <b>immutable</b> (cannot be altered after creation), have fixed memory allocations, slightly faster iteration speeds, and can be used as dictionary keys or set elements if all their contents are hashable.
+</details>
+
+<details>
+<summary><b>27. How do Set operations work in Python, and why is set membership testing $O(1)$?</b></summary>
+Sets in Python are implemented under the hood as hash tables that store unique keys with dummy values. Operations like union (<code>A | B</code>) and intersection (<code>A & B</code> or <code>A.intersection(B)</code>) compute set algebra in linear time relative to size. Because elements are hashed to table buckets, membership testing (<code>x in set</code>) averages <b>$O(1)$ constant time</b> compared to $O(n)$ linear scans across standard lists.
 </details>
 
 ---
